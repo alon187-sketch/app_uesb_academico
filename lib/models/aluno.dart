@@ -52,3 +52,29 @@ mixin Ano {
   }
 }
 
+/// SUBCLASSE CONCRETA
+/// 'extends Pessoa': Herda os atributos e regras de encapsulamento de Pessoa.
+/// 'with Ano': Acopla as funcionalidades providas pelo mixin Ano.
+// Aluno herda os recursos de Pessoa e incorpora os recursos do mixin Ano.
+class Aluno extends Pessoa with Ano {
+  // Armazena a primeira nota; double permite valores decimais.
+  double nota1;
+  // Armazena a segunda nota.
+  double nota2;
+
+  /// Construtor com parâmetros nomeados (envoltos por chaves '{ }'):
+  /// 'required': Exige o fornecimento obrigatório do parâmetro no ato da instanciação.
+  /// 'super(nome)': Encaminha o nome do aluno para o construtor da superclasse base (Pessoa).
+  Aluno({
+    required String nome,
+    required int id,
+    required int anoLetivo,
+    this.nota1 = 0.0,
+    this.nota2 = 0.0,
+  // super(nome) chama o construtor da classe Pessoa e inicializa o nome.
+  }) : super(nome) {
+    // Inicializa os atributos protegidos acionando os respectivos Setters de validação
+    this.id = id;
+    ano = anoLetivo;
+  }
+}
