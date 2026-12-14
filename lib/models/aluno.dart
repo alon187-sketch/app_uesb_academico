@@ -84,4 +84,19 @@ class Aluno extends Pessoa with Ano {
   // Getter calculado: retorna a média aritmética sem armazenar um campo extra.
   double get media => (nota1 + nota2) / 2;
 
+  /// CONVERSÃO PARA MAP:
+  /// Serializa a instância em um dicionário (Map<String, dynamic>).
+  /// Este formato de chave/valor é a estrutura nativa de documentos aceita pelo Firestore NoSQL.
+  // Converte o objeto em Map, estrutura chave/valor que o Firestore aceita.
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'nome': nome,
+      'ano': ano,
+      'nota1': nota1,
+      'nota2': nota2,
+      'media': media,
+    };
+  }
+
 }
