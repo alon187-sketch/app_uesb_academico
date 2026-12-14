@@ -1,0 +1,35 @@
+/// Funciona como um contrato ou molde base da hierarquia de entidades.
+/// Não pode ser instanciada diretamente por 'Pessoa()'.
+/// Obriga a implementação ou herança por subclasses concretas.
+abstract class Pessoa {
+  /// Atributo privado indicado pelo prefixo underscore '_'.
+  /// O modificador 'late' assegura ao compilador do Dart (com Sound Null Safety)
+  /// que a variável será inicializada antes de seu primeiro uso real.
+  // Campo privado que armazena a matrícula/identificador da pessoa.
+  late int _id;
+
+  /// Atributo público de instância: pode ser lido e alterado diretamente.
+  // Nome da pessoa; String representa uma sequência de caracteres.
+  String nome;
+
+  /// Construtor posicional com atribuição automática direta ('this.nome').
+  // Construtor: recebe nome e inicializa o atributo com this.nome.
+  Pessoa(this.nome);
+
+  /// GETTER: Método acessor que permite leitura do atributo privado '_id' por classes externas.
+  // Getter: permite consultar _id sem expor diretamente o campo privado.
+  int get id => _id;
+
+  /// SETTER: Porta de controle de entrada para atribuição de valor.
+  /// Contém barreira de validação para impedir dados inconsistentes no domínio da aplicação.
+  // Setter: recebe um novo ID e aplica a regra de validação antes de guardar.
+  set id(int novoId) {
+    if (novoId > 0) {
+      _id = novoId; // Atribuição autorizada
+    } else {
+      // Dispara exceção de argumento inválido, interrompendo o fluxo em caso de erro
+      throw ArgumentError('O identificador deve ser estritamente positivo.');
+    }
+  }
+}
+
