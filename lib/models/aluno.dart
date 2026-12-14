@@ -99,4 +99,24 @@ class Aluno extends Pessoa with Ano {
     };
   }
 
+  /// CONSTRUTOR FACTORY:
+  /// Diferente dos construtores tradicionais, uma 'factory' pode retornar objetos
+  /// preexistentes ou reconstruir instâncias a partir de fontes de dados externas.
+  /// Aqui, ele extrai os campos do documento vindo da nuvem e remonta o objeto Aluno.
+  // Factory que reconstrói um Aluno a partir dos dados de um documento Firestore.
+  factory Aluno.fromMap(Map<String, dynamic> map) {
+    return Aluno(
+      // O operador '??' provê um valor de fallback caso o campo retorne nulo do banco
+      // Lê nome; ?? usa 'Sem nome' se o campo estiver ausente ou nulo.
+      nome: map['nome'] as String? ?? 'Sem nome',
+      // Converte o ID numérico para int; ?? fornece 1 como valor alternativo.
+      id: (map['id'] as num?)?.toInt() ?? 1,
+      // Recupera o ano; se estiver ausente, usa o ano atual.
+      anoLetivo: (map['ano'] as num?)?.toInt() ?? DateTime.now().year,
+      // Converte a nota para double; usa zero se o campo não existir.
+      nota1: (map['nota1'] as num?)?.toDouble() ?? 0.0,
+      // Recupera a segunda nota com a mesma regra de conversão.
+      nota2: (map['nota2'] as num?)?.toDouble() ?? 0.0,
+    );
+  }
 }
