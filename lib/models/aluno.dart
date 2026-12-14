@@ -85,6 +85,7 @@ class Aluno extends Pessoa with Ano {
   double get media => (nota1 + nota2) / 2;
 
   /// CONVERSÃO PARA MAP:
+  // ignore: unintended_html_in_doc_comment
   /// Serializa a instância em um dicionário (Map<String, dynamic>).
   /// Este formato de chave/valor é a estrutura nativa de documentos aceita pelo Firestore NoSQL.
   // Converte o objeto em Map, estrutura chave/valor que o Firestore aceita.
@@ -119,4 +120,42 @@ class Aluno extends Pessoa with Ano {
       nota2: (map['nota2'] as num?)?.toDouble() ?? 0.0,
     );
   }
+}
+
+void main() {
+  // Exemplo de uso da classe Aluno, criação do objeto por meio do construtor nomeado.
+  Aluno maria = Aluno(nome: 'Maria', id: 1234, anoLetivo: DateTime.now().year, nota1: 8.0, nota2: 6.0);
+  
+  print('Nome: ${maria.nome}');
+  print('ID: ${maria.id}');
+  print('Ano Letivo: ${maria.ano}');
+  print('Nota 1: ${maria.nota1}');
+  print('Nota 2: ${maria.nota2}');
+  print('Média: ${maria.media}'); //valor da media deve ser 7.0
+  
+  // Convertendo para Map
+  Map<String, dynamic> mariaMap = maria.toMap();
+  print('Aluno como Map: $mariaMap');
+  
+  // Reconstruindo a partir de Map
+  Aluno mariaReconstruida = Aluno.fromMap(mariaMap);
+  print('Aluno Reconstruído Nome: ${mariaReconstruida.nome}');
+
+    // Testando o setter de ID com valor inválido
+  try {
+    print('Tentando definir ID inválido...');
+    Aluno mariainvalida1 = Aluno(nome: 'Mariainvalida1', id: 0, anoLetivo: DateTime.now().year, nota1: 8.0, nota2: 6.0);
+  } catch (e) {
+    print('Erro ao definir ID inválido: $e');
+  }
+
+    // Testando o setter de ano com valor inválido
+
+  try {
+    print('Tentando definir Ano inválido...');
+    Aluno mariainvalida2 = Aluno(nome: 'Mariainvalida1', id: 15, anoLetivo: 2019, nota1: 8.0, nota2: 6.0);
+  } catch (e) {
+    print('Erro ao definir Ano inválido: $e');
+  }
+
 }
