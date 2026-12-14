@@ -34,7 +34,8 @@ abstract class Pessoa {
 }
 
 /// MIXIN: Permite compartilhar atributos e métodos entre classes sem recorrer à herança múltipla.
-
+/// Permite injetar atributos e métodos reutilizáveis em classes distintas
+/// sem exigir herança múltipla (mecanismo não permitido na linguagem Dart).
 mixin Ano {
   // Campo privado do mixin; late informa que será inicializado antes da leitura.
   late int _ano;
@@ -77,4 +78,10 @@ class Aluno extends Pessoa with Ano {
     this.id = id;
     ano = anoLetivo;
   }
+
+  /// PROPRIEDADE CALCULADA (GETTER):
+  /// Calcula a média aritmética simples sob demanda, sem duplicar dados em memória.
+  // Getter calculado: retorna a média aritmética sem armazenar um campo extra.
+  double get media => (nota1 + nota2) / 2;
+
 }
