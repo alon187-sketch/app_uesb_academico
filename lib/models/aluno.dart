@@ -33,3 +33,22 @@ abstract class Pessoa {
   }
 }
 
+/// MIXIN: Permite compartilhar atributos e métodos entre classes sem recorrer à herança múltipla.
+
+mixin Ano {
+  // Campo privado do mixin; late informa que será inicializado antes da leitura.
+  late int _ano;
+
+  // Getter que disponibiliza o ano armazenado.
+  int get ano => _ano;
+
+  // Setter que valida o ano letivo recebido.
+  set ano(int novoAno) {
+    if (novoAno >= 2020 && novoAno <= DateTime.now().year + 1) {
+      _ano = novoAno;
+    } else {
+      throw ArgumentError('Ano letivo inválido (deve estar entre 2020 e o próximo ano).');
+    }
+  }
+}
+
